@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { Tag, Plus } from 'lucide-react'
+import { Tag, Plus, Trash2 } from 'lucide-react'
 import { useTransactions, Category } from '../hooks/useTransactions'
 import { Layout } from '../components/Layout'
 import { Card, CardHeader, CardContent } from '../components/Card'
@@ -20,7 +20,7 @@ const predefinedColors = [
 
 export const Categories: React.FC = () => {
   const [loading, setLoading] = useState(false)
-  const { categories, addCategory } = useTransactions()
+  const { categories, addCategory, deleteCategory } = useTransactions()
   const { register, handleSubmit, reset, watch, setValue, formState: { errors } } = useForm<CategoryForm>({
     defaultValues: {
       type: 'expense',
@@ -49,12 +49,23 @@ export const Categories: React.FC = () => {
   const incomeCategories = categories.filter(cat => cat.type === 'income')
   const expenseCategories = categories.filter(cat => cat.type === 'expense')
 
+  const handleDelete = async (category: Category) => {
+    if (category.is_default) return
+    const ok = window.confirm('Delete this category? Transactions linked will be orphaned.')
+    if (!ok) return
+    try {
+      await deleteCategory(category.id, category.is_default)
+    } catch (error) {
+      console.error('Error deleting category', error)
+    }
+  }
+
   return (
     <Layout>
       <div className="space-y-6">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">Categories</h1>
-          <p className="text-gray-600 mt-1">Manage your transaction categories</p>
+          <h1 className="text-3xl font-bold text-ink-800 dark:text-white">Categories</h1>
+          <p className="text-ink-500 dark:text-ink-200 mt-1">Manage your transaction categories</p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -69,13 +80,13 @@ export const Categories: React.FC = () => {
             <CardContent>
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-medium text-ink-700 dark:text-ink-200 mb-2">
                     Category Name
                   </label>
                   <input
                     type="text"
                     {...register('name', { required: 'Category name is required' })}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-white/60 dark:border-white/10 bg-white dark:bg-surface-100 text-ink-800 dark:text-ink-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
                     placeholder="Enter category name"
                   />
                   {errors.name && (
@@ -84,12 +95,12 @@ export const Categories: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-medium text-ink-700 dark:text-ink-200 mb-2">
                     Type
                   </label>
                   <select
                     {...register('type', { required: 'Type is required' })}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-white/60 dark:border-white/10 bg-white dark:bg-surface-100 text-ink-800 dark:text-ink-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
                   >
                     <option value="expense">Expense</option>
                     <option value="income">Income</option>
@@ -97,7 +108,7 @@ export const Categories: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-medium text-ink-700 dark:text-ink-200 mb-2">
                     Color
                   </label>
                   <div className="grid grid-cols-5 gap-2">
@@ -116,7 +127,7 @@ export const Categories: React.FC = () => {
                   <input
                     type="color"
                     {...register('color')}
-                    className="mt-2 w-full h-10 border border-gray-300 rounded-lg"
+                    className="mt-2 w-full h-10 border border-white/60 dark:border-white/10 bg-white dark:bg-surface-100 rounded-lg"
                   />
                 </div>
 
@@ -160,6 +171,14 @@ export const Categories: React.FC = () => {
                               Default
                             </span>
                           )}
+                          {!category.is_default && (
+                            <button
+                              onClick={() => handleDelete(category)}
+                              className="p-1 text-gray-400 hover:text-red-600"
+                            >
+                              <Trash2 className="h-4 w-4" />
+                            </button>
+                          )}
                         </div>
                       ))}
                     </div>
@@ -194,6 +213,14 @@ export const Categories: React.FC = () => {
                             <span className="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded">
                               Default
                             </span>
+                          )}
+                          {!category.is_default && (
+                            <button
+                              onClick={() => handleDelete(category)}
+                              className="p-1 text-gray-400 hover:text-red-600"
+                            >
+                              <Trash2 className="h-4 w-4" />
+                            </button>
                           )}
                         </div>
                       ))}

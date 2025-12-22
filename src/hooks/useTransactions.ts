@@ -8,6 +8,7 @@ export interface Transaction {
   description: string
   category_id: string
   type: 'income' | 'expense'
+  payment_mode: 'cash' | 'upi' | 'card' | 'netbanking'
   date: string
   user_id: string
   created_at: string
@@ -138,6 +139,23 @@ export const useTransactions = () => {
     }
   }
 
+  const deleteCategory = async (id: string, isDefault: boolean) => {
+    if (!user || isDefault) return
+    try {
+      const { error } = await supabase
+        .from('categories')
+        .delete()
+        .eq('id', id)
+        .eq('user_id', user.id)
+
+      if (error) throw error
+      await fetchCategories()
+    } catch (error) {
+      console.error('Error deleting category:', error)
+      throw error
+    }
+  }
+
   useEffect(() => {
     if (user) {
       Promise.all([fetchTransactions(), fetchCategories()]).finally(() => setLoading(false))
@@ -153,6 +171,7 @@ export const useTransactions = () => {
     addTransaction,
     updateTransaction,
     deleteTransaction,
-    addCategory
+    addCategory,
+    deleteCategory
   }
 }

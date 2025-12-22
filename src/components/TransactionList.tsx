@@ -45,12 +45,12 @@ export const TransactionList: React.FC<TransactionListProps> = ({
     <Card>
       <CardHeader>
         <div className="flex items-center justify-between">
-          <h3 className="text-lg font-semibold text-gray-900">Recent Transactions</h3>
+          <h3 className="text-lg font-semibold text-ink-800 dark:text-white">Recent Transactions</h3>
           <div className="flex items-center space-x-4">
             <select
               value={filter}
               onChange={(e) => setFilter(e.target.value as any)}
-              className="text-sm border border-gray-300 rounded-md px-3 py-1"
+              className="text-sm border border-white/60 dark:border-white/10 rounded-md px-3 py-1 bg-white dark:bg-surface-100 text-ink-800 dark:text-ink-100"
             >
               <option value="all">All Types</option>
               <option value="income">Income</option>
@@ -59,7 +59,7 @@ export const TransactionList: React.FC<TransactionListProps> = ({
             <select
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
-              className="text-sm border border-gray-300 rounded-md px-3 py-1"
+              className="text-sm border border-white/60 dark:border-white/10 rounded-md px-3 py-1 bg-white dark:bg-surface-100 text-ink-800 dark:text-ink-100"
             >
               <option value="all">All Categories</option>
               {categories.map(category => (
@@ -75,35 +75,35 @@ export const TransactionList: React.FC<TransactionListProps> = ({
             type="date"
             value={dateRange.start}
             onChange={(e) => setDateRange(prev => ({ ...prev, start: e.target.value }))}
-            className="text-sm border border-gray-300 rounded-md px-3 py-1"
+            className="text-sm border border-white/60 dark:border-white/10 rounded-md px-3 py-1 bg-white dark:bg-surface-100 text-ink-800 dark:text-ink-100"
             placeholder="Start date"
           />
           <input
             type="date"
             value={dateRange.end}
             onChange={(e) => setDateRange(prev => ({ ...prev, end: e.target.value }))}
-            className="text-sm border border-gray-300 rounded-md px-3 py-1"
+            className="text-sm border border-white/60 dark:border-white/10 rounded-md px-3 py-1 bg-white dark:bg-surface-100 text-ink-800 dark:text-ink-100"
             placeholder="End date"
           />
         </div>
         <div className="flex items-center space-x-6 mt-4 text-sm">
           <div className="flex items-center">
             <div className="w-3 h-3 bg-green-500 rounded-full mr-2"></div>
-            <span>Total Income: <strong>${totalIncome.toFixed(2)}</strong></span>
+            <span>Total Income: <strong>₹{totalIncome.toFixed(2)}</strong></span>
           </div>
           <div className="flex items-center">
             <div className="w-3 h-3 bg-red-500 rounded-full mr-2"></div>
-            <span>Total Expenses: <strong>${totalExpenses.toFixed(2)}</strong></span>
+            <span>Total Expenses: <strong>₹{totalExpenses.toFixed(2)}</strong></span>
           </div>
           <div className="flex items-center">
             <span>Net: <strong className={totalIncome - totalExpenses >= 0 ? 'text-green-600' : 'text-red-600'}>
-              ${(totalIncome - totalExpenses).toFixed(2)}
+              ₹{(totalIncome - totalExpenses).toFixed(2)}
             </strong></span>
           </div>
         </div>
       </CardHeader>
       <CardContent className="p-0">
-        <div className="max-h-96 overflow-y-auto">
+            <div className="max-h-96 overflow-y-auto">
           {filteredTransactions.length === 0 ? (
             <div className="p-6 text-center text-gray-500">
               No transactions found matching your filters
@@ -111,7 +111,7 @@ export const TransactionList: React.FC<TransactionListProps> = ({
           ) : (
             <div className="divide-y divide-gray-200">
               {filteredTransactions.map((transaction) => (
-                <div key={transaction.id} className="p-4 hover:bg-gray-50 transition-colors">
+                <div key={transaction.id} className="p-4 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">
                   <div className="flex items-center justify-between">
                     <div className="flex-1">
                       <div className="flex items-center space-x-3">
@@ -120,10 +120,10 @@ export const TransactionList: React.FC<TransactionListProps> = ({
                           style={{ backgroundColor: transaction.category?.color || '#6B7280' }}
                         />
                         <div>
-                          <p className="text-sm font-medium text-gray-900">
+                          <p className="text-sm font-medium text-ink-800 dark:text-white">
                             {transaction.description}
                           </p>
-                          <p className="text-xs text-gray-500">
+                          <p className="text-xs text-ink-500 dark:text-ink-200">
                             {transaction.category?.name} • {format(new Date(transaction.date), 'MMM dd, yyyy')}
                           </p>
                         </div>
@@ -132,10 +132,13 @@ export const TransactionList: React.FC<TransactionListProps> = ({
                     <div className="flex items-center space-x-3">
                       <span
                         className={`text-sm font-semibold ${
-                          transaction.type === 'income' ? 'text-green-600' : 'text-red-600'
+                          transaction.type === 'income' ? 'text-green-500' : 'text-red-500'
                         }`}
                       >
-                        {transaction.type === 'income' ? '+' : '-'}${transaction.amount.toFixed(2)}
+                        {transaction.type === 'income' ? '+' : '-'}₹{transaction.amount.toFixed(2)}
+                      </span>
+                      <span className="text-xs px-2 py-1 rounded-full bg-surface-200 dark:bg-white/5 text-ink-600 dark:text-ink-100 capitalize">
+                        {transaction.payment_mode}
                       </span>
                       <div className="flex items-center space-x-1">
                         <button

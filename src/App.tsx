@@ -8,6 +8,11 @@ import { SignUp } from './pages/SignUp'
 import { Dashboard } from './pages/Dashboard'
 import { AddTransaction } from './pages/AddTransaction'
 import { Categories } from './pages/Categories'
+import { Reports } from './pages/Reports'
+import { SavingsGoals } from './pages/SavingsGoals'
+import { RecurringTransactions } from './pages/RecurringTransactions'
+import { Udhaari } from './pages/Udhaari'
+import { Calculate } from './pages/Calculate'
 
 const AppContent: React.FC = () => {
   const { user, loading } = useAuth()
@@ -45,6 +50,46 @@ const AppContent: React.FC = () => {
         element={
           <ProtectedRoute>
             <Categories />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/recurring"
+        element={
+          <ProtectedRoute>
+            <RecurringTransactions />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/udhaari"
+        element={
+          <ProtectedRoute>
+            <Udhaari />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/savings-goals"
+        element={
+          <ProtectedRoute>
+            <SavingsGoals />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/reports"
+        element={
+          <ProtectedRoute>
+            <Reports />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/calculate"
+        element={
+          <ProtectedRoute>
+            <Calculate />
           </ProtectedRoute>
         }
       />

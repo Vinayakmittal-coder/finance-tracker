@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Plus, Download, TrendingUp, TrendingDown, DollarSign } from 'lucide-react'
+import { Plus, TrendingUp, TrendingDown, DollarSign } from 'lucide-react'
 import { useTransactions, Transaction } from '../hooks/useTransactions'
 import { Layout } from '../components/Layout'
 import { Card, CardHeader, CardContent } from '../components/Card'
@@ -8,7 +8,6 @@ import { LoadingSpinner } from '../components/LoadingSpinner'
 import { TransactionChart } from '../components/TransactionChart'
 import { TransactionList } from '../components/TransactionList'
 import { TransactionModal } from '../components/TransactionModal'
-import jsPDF from 'jspdf'
 
 export const Dashboard: React.FC = () => {
   const { 
@@ -69,75 +68,16 @@ export const Dashboard: React.FC = () => {
     setEditingTransaction(undefined)
   }
 
-  const exportToPDF = () => {
-    const doc = new jsPDF()
-    
-    doc.setFontSize(20)
-    doc.text('Financial Report', 20, 20)
-    
-    doc.setFontSize(14)
-    doc.text(`Total Income: $${totalIncome.toFixed(2)}`, 20, 40)
-    doc.text(`Total Expenses: $${totalExpenses.toFixed(2)}`, 20, 50)
-    doc.text(`Net Balance: $${netBalance.toFixed(2)}`, 20, 60)
-    
-    doc.text('Recent Transactions:', 20, 80)
-    
-    let yPosition = 90
-    transactions.slice(0, 20).forEach((transaction, index) => {
-      const text = `${transaction.date.split('T')[0]} - ${transaction.description} - ${transaction.type === 'income' ? '+' : '-'}$${transaction.amount.toFixed(2)}`
-      doc.text(text, 20, yPosition + (index * 10))
-    })
-    
-    doc.save('financial-report.pdf')
-  }
-
-  const exportToCSV = () => {
-    const csvContent = [
-      ['Date', 'Description', 'Category', 'Type', 'Amount'],
-      ...transactions.map(t => [
-        t.date.split('T')[0],
-        t.description,
-        t.category?.name || '',
-        t.type,
-        t.amount.toFixed(2)
-      ])
-    ].map(row => row.join(',')).join('\n')
-
-    const blob = new Blob([csvContent], { type: 'text/csv' })
-    const url = window.URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = 'transactions.csv'
-    a.click()
-    window.URL.revokeObjectURL(url)
-  }
-
   return (
     <Layout>
       <div className="space-y-6">
         {/* Header */}
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
-            <p className="text-gray-600 mt-1">Overview of your financial activity</p>
-          </div>
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-3xl font-bold text-ink-800 dark:text-white">Dashboard</h1>
+              <p className="text-ink-500 dark:text-ink-200 mt-1">Overview of your financial activity</p>
+            </div>
           <div className="flex space-x-3">
-            <Button
-              variant="secondary"
-              onClick={exportToCSV}
-              className="flex items-center"
-            >
-              <Download className="mr-2 h-4 w-4" />
-              Export CSV
-            </Button>
-            <Button
-              variant="secondary"
-              onClick={exportToPDF}
-              className="flex items-center"
-            >
-              <Download className="mr-2 h-4 w-4" />
-              Export PDF
-            </Button>
             <Button
               onClick={() => setShowModal(true)}
               className="flex items-center"
@@ -154,13 +94,13 @@ export const Dashboard: React.FC = () => {
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-gray-600">Total Income</p>
-                  <p className="text-3xl font-bold text-green-600">
-                    ${totalIncome.toFixed(2)}
+                  <p className="text-sm font-medium text-ink-500 dark:text-ink-200">Total Income</p>
+                  <p className="text-3xl font-bold text-green-500">
+                    ₹{totalIncome.toFixed(2)}
                   </p>
                 </div>
-                <div className="p-3 bg-green-100 rounded-lg">
-                  <TrendingUp className="h-6 w-6 text-green-600" />
+                <div className="p-3 bg-green-100/80 dark:bg-green-500/10 rounded-lg">
+                  <TrendingUp className="h-6 w-6 text-green-500" />
                 </div>
               </div>
             </CardContent>
@@ -170,13 +110,13 @@ export const Dashboard: React.FC = () => {
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-gray-600">Total Expenses</p>
-                  <p className="text-3xl font-bold text-red-600">
-                    ${totalExpenses.toFixed(2)}
+                  <p className="text-sm font-medium text-ink-500 dark:text-ink-200">Total Expenses</p>
+                  <p className="text-3xl font-bold text-red-500">
+                    ₹{totalExpenses.toFixed(2)}
                   </p>
                 </div>
-                <div className="p-3 bg-red-100 rounded-lg">
-                  <TrendingDown className="h-6 w-6 text-red-600" />
+                <div className="p-3 bg-red-100/80 dark:bg-red-500/10 rounded-lg">
+                  <TrendingDown className="h-6 w-6 text-red-500" />
                 </div>
               </div>
             </CardContent>
@@ -186,13 +126,13 @@ export const Dashboard: React.FC = () => {
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-gray-600">Net Balance</p>
-                  <p className={`text-3xl font-bold ${netBalance >= 0 ? 'text-green-600' : 'text-red-600'}`}>
-                    ${netBalance.toFixed(2)}
+                  <p className="text-sm font-medium text-ink-500 dark:text-ink-200">Net Balance</p>
+                  <p className={`text-3xl font-bold ${netBalance >= 0 ? 'text-green-500' : 'text-red-500'}`}>
+                    ₹{netBalance.toFixed(2)}
                   </p>
                 </div>
-                <div className={`p-3 rounded-lg ${netBalance >= 0 ? 'bg-green-100' : 'bg-red-100'}`}>
-                  <DollarSign className={`h-6 w-6 ${netBalance >= 0 ? 'text-green-600' : 'text-red-600'}`} />
+                <div className={`p-3 rounded-lg ${netBalance >= 0 ? 'bg-green-100/80 dark:bg-green-500/10' : 'bg-red-100/80 dark:bg-red-500/10'}`}>
+                  <DollarSign className={`h-6 w-6 ${netBalance >= 0 ? 'text-green-500' : 'text-red-500'}`} />
                 </div>
               </div>
             </CardContent>

@@ -113,13 +113,13 @@ export const TransactionChart: React.FC<TransactionChartProps> = ({ transactions
         return (
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={data}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="month" />
-              <YAxis />
-              <Tooltip formatter={(value: number) => `$${value.toFixed(2)}`} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+              <XAxis dataKey="month" stroke="#94a3b8" tick={{ fill: '#94a3b8' }} />
+              <YAxis stroke="#94a3b8" tick={{ fill: '#94a3b8' }} />
+              <Tooltip formatter={(value: number) => `₹${value.toFixed(2)}`} />
               <Legend />
-              <Bar dataKey="income" fill="#10B981" name="Income" />
-              <Bar dataKey="expenses" fill="#EF4444" name="Expenses" />
+              <Bar dataKey="income" fill="#10B981" name="Income" radius={[6, 6, 0, 0]} />
+              <Bar dataKey="expenses" fill="#F43F5E" name="Expenses" radius={[6, 6, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         )
@@ -134,7 +134,7 @@ export const TransactionChart: React.FC<TransactionChartProps> = ({ transactions
                 cy="50%"
                 labelLine={false}
                 label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
-                outerRadius={80}
+                outerRadius={90}
                 fill="#8884d8"
                 dataKey="value"
               >
@@ -142,7 +142,7 @@ export const TransactionChart: React.FC<TransactionChartProps> = ({ transactions
                   <Cell key={`cell-${index}`} fill={entry.fill} />
                 ))}
               </Pie>
-              <Tooltip formatter={(value: number) => `$${value.toFixed(2)}`} />
+              <Tooltip formatter={(value: number) => `₹${value.toFixed(2)}`} />
             </PieChart>
           </ResponsiveContainer>
         )
@@ -151,16 +151,16 @@ export const TransactionChart: React.FC<TransactionChartProps> = ({ transactions
         return (
           <ResponsiveContainer width="100%" height={300}>
             <LineChart data={data}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="date" />
-              <YAxis />
-              <Tooltip formatter={(value: number) => `$${value.toFixed(2)}`} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+              <XAxis dataKey="date" stroke="#94a3b8" tick={{ fill: '#94a3b8' }} />
+              <YAxis stroke="#94a3b8" tick={{ fill: '#94a3b8' }} />
+              <Tooltip formatter={(value: number) => `₹${value.toFixed(2)}`} />
               <Line 
                 type="monotone" 
                 dataKey="balance" 
-                stroke="#3B82F6" 
-                strokeWidth={2}
-                dot={{ fill: '#3B82F6', strokeWidth: 2, r: 4 }}
+                stroke="#2563EB" 
+                strokeWidth={2.5}
+                dot={{ fill: '#2563EB', strokeWidth: 2, r: 4 }}
               />
             </LineChart>
           </ResponsiveContainer>
@@ -187,11 +187,11 @@ export const TransactionChart: React.FC<TransactionChartProps> = ({ transactions
   return (
     <Card>
       <CardHeader>
-        <h3 className="text-lg font-semibold text-gray-900">{getTitle()}</h3>
+        <h3 className="text-lg font-semibold text-ink-800 dark:text-white">{getTitle()}</h3>
       </CardHeader>
       <CardContent>
         {data.length > 0 ? renderChart() : (
-          <div className="flex items-center justify-center h-64 text-gray-500">
+          <div className="flex items-center justify-center h-64 text-ink-500 dark:text-ink-200">
             No data available for this chart
           </div>
         )}

@@ -8,7 +8,9 @@ interface CardProps {
 
 export const Card: React.FC<CardProps> = ({ children, className = '', hover = false }) => {
   return (
-    <div className={`bg-white rounded-xl shadow-sm border border-gray-200 ${hover ? 'hover:shadow-md transition-shadow duration-200' : ''} ${className}`}>
+    <div
+      className={`soft-card ${hover ? 'hover:shadow-md transition-shadow duration-200' : ''} ${className}`}
+    >
       {children}
     </div>
   )
@@ -21,7 +23,7 @@ interface CardHeaderProps {
 
 export const CardHeader: React.FC<CardHeaderProps> = ({ children, className = '' }) => {
   return (
-    <div className={`px-6 py-4 border-b border-gray-200 ${className}`}>
+    <div className={`px-6 py-4 border-b border-white/60 dark:border-white/10 ${className}`}>
       {children}
     </div>
   )
